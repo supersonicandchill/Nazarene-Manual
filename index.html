@@ -2,523 +2,1667 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>County FD Radio Quick Ref</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Church of the Nazarene — 2023 Manual Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --leather-dark: #2c1a0e;
+    --leather-mid: #4a2c1a;
+    --leather-warm: #6b3d22;
+    --leather-tan: #8b5c38;
+    --leather-light: #c49a72;
+    --leather-cream: #f4e9d8;
+    --leather-parchment: #ede0c8;
+    --gold: #c9922a;
+    --gold-bright: #e8b84b;
+    --gold-pale: #f5d890;
+    --ink: #1a0e08;
+    --ink-soft: #3d2010;
+    --red-accent: #8b2020;
+    --stitch: #7a5230;
+  }
 
-        :root {
-            --primary: #003087;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        * {
-            box-sizing: border-box;
-        }
+  body {
+    background: var(--leather-dark);
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(100,55,25,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(80,40,15,0.2) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--leather-cream);
+    min-height: 100vh;
+    padding: 0;
+  }
 
-        body {
-            font-family: 'Roboto', system-ui, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f8f9fa;
-            color: #222;
-            line-height: 1.4;
-        }
+  /* Header */
+  .book-cover {
+    background: linear-gradient(160deg, var(--leather-mid) 0%, var(--leather-dark) 40%, #1a0a04 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
 
-        header {
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 20px 15px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), var(--gold-bright), transparent);
+  }
 
-        h1 {
-            margin: 0;
-            font-size: 1.6rem;
-            font-weight: 700;
-        }
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(201,146,42,0.25);
+    pointer-events: none;
+  }
 
-        .subtitle {
-            margin: 8px 0 0;
-            font-size: 1.1rem;
-            opacity: 0.95;
-        }
+  /* Stitching lines on sides */
+  .stitch-left, .stitch-right {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 0;
+    opacity: 0.4;
+  }
+  .stitch-left { left: 6px; }
+  .stitch-right { right: 6px; }
+  .stitch-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    flex-shrink: 0;
+  }
 
-        .container {
-            max-width: 960px;
-            margin: 20px auto;
-            padding: 0 15px;
-        }
+  .cross-ornament {
+    font-size: 36px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    text-shadow: 0 0 20px rgba(201,146,42,0.5);
+    letter-spacing: 8px;
+  }
 
-        details {
-            margin-bottom: 12px;
-            border: 2px solid #ddd;
-            border-radius: 12px;
-            background: white;
-            box-shadow: 0 3px 8px rgba(0, 48, 135, 0.1);
-            overflow: hidden;
-        }
+  .book-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
 
-        summary {
-            padding: 18px 20px;
-            font-size: 1.35rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, var(--primary), #0055cc);
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            list-style: none;
-        }
+  .book-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--leather-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
 
-        summary::-webkit-details-marker {
-            display: none;
-        }
+  .divider-ornament {
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 6px;
+    margin: 12px 0;
+    opacity: 0.7;
+  }
 
-        summary::after {
-            content: "▼";
-            font-size: 1.4rem;
-            transition: transform 0.3s ease;
-        }
+  .book-byline {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--leather-light);
+    opacity: 0.85;
+  }
 
-        details[open] summary::after {
-            transform: rotate(180deg);
-        }
+  /* Search bar */
+  .search-wrap {
+    padding: 20px 24px;
+    background: linear-gradient(180deg, rgba(44,26,14,0.95), rgba(30,16,8,0.98));
+    border-bottom: 1px solid rgba(201,146,42,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
 
-        .zone-name {
-            flex: 1;
-        }
+  .search-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
 
-        .content {
-            padding: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
+  .search-input {
+    width: 100%;
+    background: rgba(244,233,216,0.06);
+    border: 1px solid rgba(201,146,42,0.35);
+    border-radius: 4px;
+    padding: 10px 16px 10px 42px;
+    color: var(--leather-cream);
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .search-input::placeholder { color: rgba(196,154,114,0.5); }
+  .search-input:focus {
+    border-color: var(--gold);
+    background: rgba(244,233,216,0.1);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 16px;
+    pointer-events: none;
+  }
 
-        details[open] .content {
-            max-height: 2000px;
-        }
+  /* Content */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
 
-        .channel-grid {
-            display: grid;
-            grid-template-columns: 70px 1fr;
-            gap: 1px;
-            background: #ddd;
-            margin: 15px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
+  /* Part headers */
+  .part-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 0 10px;
+    margin-bottom: 4px;
+  }
 
-        .channel-header {
-            background: #f1f3f5;
-            padding: 14px 16px;
-            font-weight: 700;
-            color: var(--primary);
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-        }
+  .part-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,146,42,0.12);
+    border: 1px solid rgba(201,146,42,0.3);
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
-        .channel-row {
-            display: contents;
-        }
+  .part-title {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    letter-spacing: 1px;
+  }
 
-        .channel-num {
-            background: white;
-            padding: 14px 16px;
-            font-weight: 700;
-            color: var(--primary);
-            text-align: center;
-            border-bottom: 1px solid #eee;
-        }
+  .part-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,146,42,0.4), transparent);
+  }
 
-        .channel-name {
-            background: white;
-            padding: 14px 20px;
-            font-size: 1.15rem;
-            border-bottom: 1px solid #eee;
-        }
+  /* Accordion items */
+  .accordion-item {
+    margin-bottom: 4px;
+    border: 1px solid rgba(201,146,42,0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(244,233,216,0.03);
+    transition: border-color 0.2s;
+  }
 
-        .channel-row:last-child .channel-num,
-        .channel-row:last-child .channel-name {
-            border-bottom: none;
-        }
+  .accordion-item:hover {
+    border-color: rgba(201,146,42,0.35);
+  }
 
-        .note {
-            font-size: 0.95rem;
-            color: #555;
-            padding: 15px 20px;
-            background: #f8f9fa;
-            border-top: 1px solid #eee;
-            text-align: center;
-        }
+  .accordion-item.open {
+    border-color: rgba(201,146,42,0.45);
+    background: rgba(244,233,216,0.045);
+  }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            font-size: 0.9rem;
-            color: #666;
-        }
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 1.4rem; }
-            summary { font-size: 1.2rem; padding: 16px 18px; }
-            .channel-name { font-size: 1.05rem; }
-        }
-    </style>
+  .accordion-header:hover {
+    background: rgba(201,146,42,0.06);
+  }
+
+  .accordion-item.open .accordion-header {
+    background: rgba(201,146,42,0.08);
+    border-bottom: 1px solid rgba(201,146,42,0.2);
+  }
+
+  .accordion-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.7;
+    min-width: 28px;
+    flex-shrink: 0;
+  }
+
+  .accordion-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--leather-cream);
+    flex: 1;
+    letter-spacing: 0.5px;
+  }
+
+  .accordion-arrow {
+    color: var(--gold);
+    font-size: 10px;
+    opacity: 0.6;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .accordion-body {
+    display: none;
+    padding: 20px 22px 22px;
+  }
+
+  .accordion-item.open .accordion-body {
+    display: block;
+    animation: fadeSlide 0.2s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Content styles */
+  .plain-p {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: rgba(244,233,216,0.88);
+    margin-bottom: 14px;
+  }
+
+  .plain-p:last-child { margin-bottom: 0; }
+
+  .sub-section {
+    margin-bottom: 18px;
+  }
+
+  .sub-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(201,146,42,0.2);
+  }
+
+  ul.leather-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+  }
+
+  ul.leather-list li {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(244,233,216,0.85);
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(201,146,42,0.07);
+  }
+
+  ul.leather-list li:last-child { border-bottom: none; }
+
+  ul.leather-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 8px;
+    top: 9px;
+    opacity: 0.6;
+  }
+
+  .callout {
+    background: rgba(201,146,42,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold-pale);
+    line-height: 1.6;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--leather-light);
+    background: rgba(139,92,56,0.25);
+    border: 1px solid rgba(139,92,56,0.4);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  /* Nested accordion */
+  .nested-accordion {
+    margin-top: 14px;
+    border-top: 1px solid rgba(201,146,42,0.15);
+    padding-top: 14px;
+  }
+
+  .nested-item {
+    border: 1px solid rgba(201,146,42,0.12);
+    border-radius: 3px;
+    margin-bottom: 3px;
+    overflow: hidden;
+  }
+
+  .nested-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    background: rgba(201,146,42,0.04);
+    transition: background 0.15s;
+  }
+
+  .nested-header:hover { background: rgba(201,146,42,0.08); }
+
+  .nested-item.open .nested-header {
+    background: rgba(201,146,42,0.1);
+    border-bottom: 1px solid rgba(201,146,42,0.15);
+  }
+
+  .nested-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--gold-pale);
+    flex: 1;
+  }
+
+  .nested-arrow {
+    color: var(--gold);
+    font-size: 9px;
+    opacity: 0.5;
+    transition: transform 0.2s;
+  }
+
+  .nested-item.open .nested-arrow { transform: rotate(180deg); opacity: 0.9; }
+
+  .nested-body {
+    display: none;
+    padding: 14px 16px;
+  }
+
+  .nested-item.open .nested-body {
+    display: block;
+    animation: fadeSlide 0.15s ease;
+  }
+
+  /* Scripture ref pills */
+  .scripture {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+    opacity: 0.7;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  /* Table of contents quick nav */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin-bottom: 28px;
+    padding: 20px;
+    background: rgba(201,146,42,0.05);
+    border: 1px solid rgba(201,146,42,0.2);
+    border-radius: 6px;
+  }
+
+  .toc-link {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--leather-light);
+    text-decoration: none;
+    padding: 8px 12px;
+    background: rgba(201,146,42,0.05);
+    border: 1px solid rgba(201,146,42,0.15);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .toc-link:hover {
+    background: rgba(201,146,42,0.12);
+    border-color: rgba(201,146,42,0.4);
+    color: var(--gold-bright);
+  }
+
+  .toc-num {
+    color: var(--gold);
+    font-size: 10px;
+    opacity: 0.7;
+  }
+
+  /* Footer */
+  .book-footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid rgba(201,146,42,0.2);
+    margin-top: 24px;
+  }
+
+  .book-footer p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: rgba(196,154,114,0.5);
+    margin-bottom: 4px;
+  }
+
+  /* Hidden search items */
+  .accordion-item.search-hidden {
+    display: none;
+  }
+
+  .highlight-match {
+    background: rgba(201,146,42,0.35);
+    color: var(--gold-bright);
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  /* Section anchor */
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 600px) {
+    .book-title { font-size: 20px; }
+    .content { padding: 16px 12px 48px; }
+    .toc-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>COUNTY FD RADIO REFERENCE</h1>
-        <p class="subtitle">Tap any zone below • expands instantly • super simple for field use</p>
-    </header>
 
-    <div class="container">
+<!-- COVER -->
+<div class="book-cover">
+  <div class="stitch-left" id="stitchL"></div>
+  <div class="stitch-right" id="stitchR"></div>
+  <div class="cross-ornament">✝</div>
+  <div class="book-title">Church of the Nazarene</div>
+  <div class="book-subtitle">2023 Manual — Plain-English Reference</div>
+  <div class="divider-ornament">— ✦ —</div>
+  <div class="book-byline">30th General Assembly · June 2023</div>
+</div>
 
-        <!-- Z1 Main -->
-        <details>
-            <summary><span class="zone-name">Z1 Main</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">57OPS 42</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">57OPS 43</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">57OPS 44</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">57OPS 45</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">57MED 4A</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">57MED 4B</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">57MED 4C</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57RDCFIRE1</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57OPS 83</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57OPS 84</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">57OPS 8A</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">57OPS 8B</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">57VFD</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">57OPS 46</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z1 Main Dispatch &amp; Operations</div>
-            </div>
-        </details>
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-inner">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="text" id="searchBox" placeholder="Search the manual... (articles of faith, pastor, stewardship, baptism...)" />
+  </div>
+</div>
 
-        <!-- Z2 Main MA -->
-        <details>
-            <summary><span class="zone-name">Z2 Main MA</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">29BF DISP</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">29TAC 1</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">12RDC FIRE</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">12FD TAC13</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">55FIREMS-1</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">55TAC-52</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">55BEF-OPS40</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57 HHFD INSP</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57 HHPD DISP</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57 HHPD TAC1</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">57 HH PWOR KS</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">57 HH CITYWD</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">57 HHFD TRNG</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">57 HH SCH SEC</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z2 Main Mutual Aid</div>
-            </div>
-        </details>
+<!-- CONTENT -->
+<div class="content">
 
-        <!-- Z3 Hosp. 1 -->
-        <details>
-            <summary><span class="zone-name">Z3 Hosp. 1</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">57 CMH</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">29 SOIN</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">57 MVH N</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">57 GVH</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">57 HHER</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">57 KMC</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">57 MVH</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57 MVHS</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57 SVH</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57 VA HOSP</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">29 WPMC</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">8 TAC 92 D A1</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">7 AG 88 D LZ</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">8 AG 88 D LZ</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z3 Hospital 1</div>
-            </div>
-        </details>
+  <!-- QUICK NAV -->
+  <div class="toc-grid">
+    <a class="toc-link" onclick="scrollToSection('part1')"><span class="toc-num">I</span> Historical Statement</a>
+    <a class="toc-link" onclick="scrollToSection('part2')"><span class="toc-num">II</span> Church Constitution</a>
+    <a class="toc-link" onclick="scrollToSection('part3')"><span class="toc-num">III</span> Christian Conduct</a>
+    <a class="toc-link" onclick="scrollToSection('part4a')"><span class="toc-num">IV-A</span> Local Government</a>
+    <a class="toc-link" onclick="scrollToSection('part4b')"><span class="toc-num">IV-B</span> District Government</a>
+    <a class="toc-link" onclick="scrollToSection('part4c')"><span class="toc-num">IV-C</span> General Government</a>
+    <a class="toc-link" onclick="scrollToSection('part5')"><span class="toc-num">V</span> Higher Education</a>
+    <a class="toc-link" onclick="scrollToSection('part6')"><span class="toc-num">VI</span> Ministry & Orders</a>
+    <a class="toc-link" onclick="scrollToSection('part7')"><span class="toc-num">VII</span> Judicial Administration</a>
+    <a class="toc-link" onclick="scrollToSection('part8')"><span class="toc-num">VIII</span> Sacraments & Rituals</a>
+  </div>
 
-        <!-- Z4 RDC Mont 4_ -->
-        <details>
-            <summary><span class="zone-name">Z4 RDC Mont 4_</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">57OPS 42</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">57OPS 43</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">57OPS 44</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">57OPS 45</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">57OPS 46</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">57OPS 47</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">57OPS 48</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57OPS 49</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57MED 4A</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57MED 4B</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">57MED 4C</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">57VFD</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">57VFD</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">57HHFDISP 2</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z4 RDC Montgomery 40</div>
-            </div>
-        </details>
+  <!-- ============================================================ -->
+  <!-- PART I: HISTORICAL STATEMENT -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part1" class="section-anchor">
+    <span class="part-label">Part I</span>
+    <span class="part-title">Historical Statement</span>
+    <div class="part-rule"></div>
+  </div>
 
-        <!-- Z5 Hosp, 2 -->
-        <details>
-            <summary><span class="zone-name">Z5 Hosp, 2</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">57CMH</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">57GVH</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">57HHER</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">57KMC</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">57MVH</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">57MVHN</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">57MVHS</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57SVH</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57SMC</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57VAHOSP</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">57VAH AUST</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">HSR3 ED3</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">HSR3 MCI</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">HSR3-MCI</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z5 Hospital 2</div>
-            </div>
-        </details>
-
-        <!-- Z8 RDC Mont 8_ -->
-        <details>
-            <summary><span class="zone-name">Z8 RDC Mont 8_</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">57RDCFIRE2</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">57OPS 83</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">57OPS 84</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">57OPS 85</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">57OPS 86</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">57OPS 87</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">57OPS 88</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57OPS 89</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57OPS 80</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57OPS 8A</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">57OPS 8B</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">57OPS 8C</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">57RDCFIRE1</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">57RDCFIRE1</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z8 RDC Montgomery 80</div>
-            </div>
-        </details>
-
-        <!-- Z9 RDC Mont 9_ -->
-        <details>
-            <summary><span class="zone-name">Z9 RDC Mont 9_</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">57RDCFIRE2</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">57OPS 93</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">57OPS 94</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">57OPS 95</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">57OPS 96</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">57OPS 97</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">57OPS 98</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">57OPS 99</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">57OPS 90</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">57OPS 9A</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">57OPS 9B</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">57OPS 9C</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">57DOAFIRE</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">57DOAFIRE</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z9 RDC Montgomery 90</div>
-            </div>
-        </details>
-
-        <!-- Z10 Hosp 3 -->
-        <details>
-            <summary><span class="zone-name">Z10 Hosp 3</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">29GMH</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">29SOIN</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">29WPMC</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">29BVCED1</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">83KEC FS</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">1WAYNE</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">12SRMC</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">55UVMC</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">55KHNPIQ</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">55KHTRY</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">11MERCY</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">68KHNPRB</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">HS R6 MCI</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">HS R6 MCI</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z10 Hospital 3</div>
-            </div>
-        </details>
-
-        <!-- Z19 Ch. 12 USAR -->
-        <details>
-            <summary><span class="zone-name">Z19 Ch. 12 USAR</span></summary>
-            <div class="content">
-                <div style="padding: 25px 20px; font-size: 1.4rem; text-align: center; background: #fff3cd; border-radius: 8px; margin: 15px;">
-                    <strong>Channel 12:</strong> R3 USAR<br>
-                    <span style="font-size: 1.1rem; color: #856404;">Urban Search &amp; Rescue</span>
-                </div>
-                <div class="note">Direct USAR channel – no additional channels in this zone</div>
-            </div>
-        </details>
-
-        <!-- Z29 Clark RDC -->
-        <details>
-            <summary><span class="zone-name">Z29 Clark RDC</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">12RDC FIRE</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">FD12WEPG</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">FD12EAPG</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">12FDTC13</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">12FDTC14</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">12FDTC15</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">12FDTC16</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">12FDTC17</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">7TAC51D</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">7TAC52D</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">7TAC53D</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">7TAC54D</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">12CWTAC1</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">12CWTAC1</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z29 Clark RDC</div>
-            </div>
-        </details>
-
-        <!-- Z32 Greene 1 -->
-        <details>
-            <summary><span class="zone-name">Z32 Greene 1</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">29GFDW DISP</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">29FTAC 1</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">29FTAC 2</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">29FTAC 3</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">29FTAC 4</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">29FTAC 5</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">29FTAC 6</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">29FTAC 7</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">29FTAC 8</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">29BVF DIS</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">29BFDIS</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">29FTAC21</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">29FTAC21</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">29FTAC23</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z32 Greene 1</div>
-            </div>
-        </details>
-
-        <!-- Z33 Greene 2 -->
-        <details>
-            <summary><span class="zone-name">Z33 Greene 2</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">29GFEDIS</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">29FTAC 9</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">29FTAC10</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">29FTAC11</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">29FTAC12</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">29FTAC13</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">29FTAC14</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">29FTAC15</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">29FTAC16</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">29GFEDID</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">29XCFDIS</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">29FTAC22</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">29FTAC22</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">29FTAC24</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z33 Greene 2</div>
-            </div>
-        </details>
-
-        <!-- Z35 Miami -->
-        <details>
-            <summary><span class="zone-name">Z35 Miami</span></summary>
-            <div class="content">
-                <div class="channel-grid">
-                    <div class="channel-num">Ch 1</div><div class="channel-name">57 HHFD DISP</div>
-                    <div class="channel-num">Ch 2</div><div class="channel-name">55FIREMS-1</div>
-                    <div class="channel-num">Ch 3</div><div class="channel-name">55TAC-52</div>
-                    <div class="channel-num">Ch 4</div><div class="channel-name">55TAC-53</div>
-                    <div class="channel-num">Ch 5</div><div class="channel-name">55TAC-54</div>
-                    <div class="channel-num">Ch 6</div><div class="channel-name">55TAC-55</div>
-                    <div class="channel-num">Ch 7</div><div class="channel-name">55TAC-56</div>
-                    <div class="channel-num">Ch 8</div><div class="channel-name">55TAC-57</div>
-                    <div class="channel-num">Ch 9</div><div class="channel-name">55TAC-58</div>
-                    <div class="channel-num">Ch 10</div><div class="channel-name">55TAC-59</div>
-                    <div class="channel-num">Ch 11</div><div class="channel-name">55TRF-OPS11</div>
-                    <div class="channel-num">Ch 12</div><div class="channel-name">55TCF-OPS30</div>
-                    <div class="channel-num">Ch 13</div><div class="channel-name">55BEF-OPS40</div>
-                    <div class="channel-num">Ch 14</div><div class="channel-name">55MIAMI PG1</div>
-                    <div class="channel-num">Ch 15</div><div class="channel-name">55MIAMI PG1</div>
-                    <div class="channel-num">Ch 16</div><div class="channel-name">8TAC93D FD</div>
-                </div>
-                <div class="note">Z35 Miami</div>
-            </div>
-        </details>
-
+  <div class="accordion-item" data-keywords="history origin founding nazarene wesleyan holiness">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">1.1</span>
+      <span class="accordion-title">Roots & Identity</span>
+      <span class="accordion-arrow">▼</span>
     </div>
+    <div class="accordion-body">
+      <p class="plain-p">The Church of the Nazarene traces its roots through the 16th-century English Reformation and the 18th-century Wesleyan revival. John and Charles Wesley's preaching spread across England, Scotland, Ireland, and Wales, emphasizing lay preaching, testimony, and small discipleship circles called "societies," "classes," and "bands."</p>
+      <p class="plain-p">Wesley's key theological contributions: <em>justification by grace through faith</em>, <em>entire sanctification (Christian perfection)</em> as God's gift for the Christian life, and the witness of the Holy Spirit to assurance of salvation. These ideas spread worldwide. In North America, the Methodist Episcopal Church was organized in 1784 to "reform the Continent and spread scriptural Holiness."</p>
+      <div class="callout">"To make Christlike disciples in the nations." — Mission Statement of the Church of the Nazarene</div>
+    </div>
+  </div>
 
-    <footer>
-        Works offline on any phone or tablet<br>
-        Built for quick field reference
-    </footer>
+  <div class="accordion-item" data-keywords="founding 1908 pilot point phineas bresee holiness church">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">1.2</span>
+      <span class="accordion-title">Founding the Church (1895–1919)</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">Several holiness movements merged to form the Church of the Nazarene. Phineas F. Bresee and Joseph P. Widney organized the original "Church of the Nazarene" in Los Angeles in 1895. The Holiness Church of Christ (Texas/Southeast) and the Association of Pentecostal Churches of America (Northeast) united in 1907, and the formal merger with Bresee's church happened at the Second General Assembly in Pilot Point, Texas on October 13, 1908 — at 10:40 a.m., by unanimous rising vote.</p>
+      <p class="plain-p">In 1919, the 5th General Assembly dropped "Pentecostal" from the name (since the word had taken on new meanings) and the denomination became simply the Church of the Nazarene.</p>
+    </div>
+  </div>
 
-    <script>
-        // Optional: auto-close other details when one opens (keeps it clean)
-        document.querySelectorAll('details').forEach((detail) => {
-            detail.addEventListener('toggle', () => {
-                if (detail.open) {
-                    document.querySelectorAll('details').forEach((other) => {
-                        if (other !== detail) other.open = false;
-                    });
-                }
-            });
-        });
-    </script>
+  <div class="accordion-item" data-keywords="global international growth women ministry missions">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">1.3</span>
+      <span class="accordion-title">Global Growth & Women in Ministry</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">By 2022, the church had 2.6 million members across 501 districts in 164 world areas — in six global regions. More than half of the Board of General Superintendents now consists of people born and raised outside North America.</p>
+      <p class="plain-p">From the beginning, the church has supported women in all ministry roles: pastor, evangelist, educator, theologian, administrator, district superintendent, and general superintendent. In 2005, Nina G. Gunter became the first female General Superintendent. In 2017, Carla D. Sunberg became the second.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART II: CHURCH CONSTITUTION -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part2" class="section-anchor">
+    <span class="part-label">Part II</span>
+    <span class="part-title">Church Constitution & Articles of Faith</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="articles faith triune god jesus holy spirit scripture sin atonement">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">2.1</span>
+      <span class="accordion-title">Articles of Faith — Core Beliefs (I–X)</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="nested-accordion">
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">I. The Triune God</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe in one eternal, infinite God — Sovereign Creator and Sustainer of the universe. God is holy in nature, attributes, and purpose. This one God is three-in-one: Father, Son, and Holy Spirit. God is holy love and holy light.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">II. Jesus Christ</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe Jesus Christ is the Second Person of the Trinity — eternally one with the Father. He became human through the Holy Spirit, born of the Virgin Mary. He is fully God and fully man in one person. He died for our sins, truly rose from the dead, bodily ascended into heaven, and now intercedes for us there.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">III. The Holy Spirit</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe in the Holy Spirit, the Third Person of the Trinity. He is always present and active in the Church — convicting the world of sin, regenerating those who repent and believe, sanctifying believers, and guiding us into all truth as found in Jesus.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">IV. The Holy Scriptures</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe in the full inspiration of the 66 books of the Bible (Old and New Testaments). Given by God, the Scriptures infallibly reveal His will for us in all things necessary for salvation. Nothing not contained in Scripture can be required as an article of faith.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">V. Sin — Original & Personal</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p"><strong>Original sin</strong> is the corruption inherited by all humanity from Adam — a deep inclination away from God toward evil, present from birth. This continues in even the regenerate believer until the heart is fully cleansed by the Holy Spirit's baptism.</p>
+            <p class="plain-p"><strong>Personal sin</strong> is a voluntary violation of a known law of God by a morally responsible person. It is not to be confused with involuntary human weakness, mistakes, or imperfections — those are not the same as willful sin. At its core, sin is a violation of love; in relation to Christ, it is unbelief.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">VI. Atonement</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Jesus Christ, through His suffering, shed blood, and death on the Cross, made complete atonement for all human sin. This is the only basis of salvation and is sufficient for every person. For children and those not morally responsible, the atonement is graciously effective. For those who reach moral accountability, it becomes effective when they repent and believe.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">VII. Prevenient Grace</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">God's grace through Jesus Christ is freely given to all people, enabling everyone to turn from sin, believe in Christ for forgiveness, and do good. Humans are morally responsible because they were made in God's image with the ability to choose. However, because of the Fall, no one can turn to God by their own natural strength — it takes grace first.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">VIII. Repentance</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">God's Spirit gives to all who will repent the gracious help to feel remorse and hope for mercy, so they can believe and receive spiritual life. Repentance means a sincere, thorough change of mind about sin — a personal sense of guilt and a voluntary turning away from sin. We believe people can fall from grace and be eternally lost if they refuse to repent; but regenerate persons need not return to sin if they walk in the Holy Spirit.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">IX. Justification, Regeneration & Adoption</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p"><strong>Justification:</strong> God's act of granting full pardon of all guilt and complete release from sin's penalty to those who believe in Jesus and receive Him as Lord and Savior.</p>
+            <p class="plain-p"><strong>Regeneration (New Birth):</strong> God's work of spiritually quickening the repentant believer's moral nature, giving a new spiritual life capable of faith, love, and obedience.</p>
+            <p class="plain-p"><strong>Adoption:</strong> God's act of constituting the justified and regenerate believer as His own child. All three — justification, regeneration, and adoption — happen simultaneously, received by faith preceded by repentance.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">X. Christian Holiness & Entire Sanctification</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Sanctification is God's transforming work that makes believers more like Christ. It happens in stages: initial sanctification (at new birth), <em>entire sanctification</em> (a deeper work after regeneration), and ongoing growth toward glorification.</p>
+            <p class="plain-p"><strong>Entire sanctification</strong> is God's act — after regeneration — that frees believers from original sin, brings complete devotion to God, and works through the baptism/infilling of the Holy Spirit. It is provided by Christ's blood, received instantly by grace through faith, and the Spirit testifies to it.</p>
+            <p class="plain-p">This is also called: "Christian perfection," "perfect love," "heart purity," "the baptism with the Holy Spirit," "the fullness of the blessing." Pure heart is obtained instantly; mature character grows over time. Without nurturing this grace, one can lose it.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="church baptism lords supper communion healing second coming resurrection judgment">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">2.2</span>
+      <span class="accordion-title">Articles of Faith — Church & Last Things (XI–XVI)</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="nested-accordion">
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">XI. The Church</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe in the Church — the community of people who confess Jesus Christ as Lord. Called together by the Holy Spirit through the Word, the Church is the covenant people of God made new in Christ. The Church's mission is to make disciples through evangelism, education, compassion, justice, and witness to God's Kingdom. It exists both as local congregations and as a universal body.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">XII. Baptism</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Commanded by Christ, baptism is a sacrament signifying acceptance of the benefits of Christ's atonement and incorporation into the Body of Christ. It is a means of grace — a declaration of faith in Christ as Savior. It should be given to believers who intend full obedience in holiness. Young children and the morally innocent may be baptized at parents' or guardians' request. Mode may be sprinkling, pouring, or immersion.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">XIII. The Lord's Supper</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Communion is a sacrament instituted by Jesus — proclaiming His life, suffering, death, resurrection, and coming again. Christ is present by the Spirit in the Lord's Supper. All who have faith in Christ and love for fellow believers are invited. We should come in reverent appreciation and show forth the Lord's death until He comes. Participate as often as possible.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">XIV. Divine Healing</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe in the biblical teaching of divine healing and encourage our people to pray the prayer of faith for the sick. We also believe God heals through medical science. Both prayer and medicine are legitimate means of healing.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">XV. Second Coming of Christ</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe that at the end of the age, the Lord Jesus Christ will be revealed as Lord of all. He will return in glory and power to fully establish God's Kingdom. God will renew all creation — a new heaven and earth where He dwells eternally with His redeemed people. Living believers will join the resurrected saints to meet the Lord. All evil, suffering, injustice, and death will be ended. God will wipe away every tear.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">XVI. Resurrection, Judgment & Destiny</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe in the bodily resurrection of the dead — both the just and the unjust. Every person will stand before God to be judged by their deeds in this life. Those who savingly believe in and follow Jesus will receive glorious, everlasting life. The finally unrepentant will suffer eternally in hell.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="covenant christian character membership obligations duties belief statement">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">2.3</span>
+      <span class="accordion-title">The Church & Membership Beliefs</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The Church of God is made up of all spiritually regenerate persons whose names are written in heaven. Local churches are composed of regenerate persons who come together for holy fellowship and ministry.</p>
+      <div class="sub-section">
+        <div class="sub-title">Agreed Statement of Belief for Membership</div>
+        <ul class="leather-list">
+          <li>Belief in One God — Father, Son, and Holy Spirit</li>
+          <li>The Old and New Testament Scriptures (given by inspiration) contain all truth for faith and Christian living</li>
+          <li>Humans are born with a fallen nature, inclined to evil</li>
+          <li>The finally unrepentant are hopelessly and eternally lost</li>
+          <li>The atonement through Jesus is for all humanity; whoever repents and believes is justified and saved</li>
+          <li>Believers are to be entirely sanctified, after regeneration, through faith in Christ</li>
+          <li>The Holy Spirit witnesses to both the new birth and to entire sanctification</li>
+          <li>Christ will return, the dead will be raised, and final judgment will take place</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Covenant of Christian Character — What Members Commit To</div>
+        <ul class="leather-list">
+          <li>Loving God and neighbor; sharing the gospel</li>
+          <li>Being courteous and helpful; caring for the poor and needy</li>
+          <li>Giving tithes and offerings; faithfully attending worship and sacraments</li>
+          <li>Searching Scripture; maintaining family and personal devotions</li>
+          <li>Avoiding: vain use of God's name, Sabbath profanation, sexual immorality, substance abuse, gossip, dishonesty, worldly pride, and ungodly entertainment</li>
+          <li>Remaining committed to the church's doctrines and fellowship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="government form representative local district general assembly amendments">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">2.4</span>
+      <span class="accordion-title">Articles of Organization & Government</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The Church of the Nazarene uses a <strong>representative form of government</strong> — neither purely top-down (episcopal) nor purely bottom-up (congregational). Laity and ministry have equal authority in deliberative and law-making bodies.</p>
+      <div class="sub-section">
+        <div class="sub-title">Three Levels of Government</div>
+        <ul class="leather-list">
+          <li><strong>Local:</strong> Each congregation manages its own life — calls its own pastor, elects its own delegates, manages its own finances</li>
+          <li><strong>District:</strong> Administrative grouping of local churches under a District Superintendent and District Assembly</li>
+          <li><strong>General:</strong> The General Assembly is the supreme doctrine-making and law-making body</li>
+        </ul>
+      </div>
+      <p class="plain-p">Superintendents serve to build up and support local churches — they foster morale, provide guidance, encourage new church planting, but cannot override the independent action of a fully organized congregation.</p>
+      <p class="plain-p"><strong>Amending the Constitution:</strong> Requires a two-thirds vote of the General Assembly AND ratification by not less than two-thirds of all district assemblies.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART III: COVENANT OF CHRISTIAN CONDUCT -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part3" class="section-anchor">
+    <span class="part-label">Part III</span>
+    <span class="part-title">Covenant of Christian Conduct</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="christian life holiness discipleship worship work media technology creation peace">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">3.1</span>
+      <span class="accordion-title">The Christian Life — General Calls to Discipleship</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The church joyfully proclaims that new life is found in Jesus Christ. God's grace calls His people to embody the new creation — body, mind, and spirit — in response to His transforming work. These are not rules to follow but a way of life formed by the Spirit:</p>
+      <ul class="leather-list">
+        <li><strong>Discipleship in community:</strong> Nurture, grace, and accountability are a shared responsibility of the whole congregation — including raising children in Christlikeness</li>
+        <li><strong>Justice and compassion:</strong> Active care for the poor, marginalized, and oppressed; working for a more just and equitable world</li>
+        <li><strong>All time is God's:</strong> Leisure, work, sleep, worship — all offered in stewardship to God</li>
+        <li><strong>Education and learning:</strong> Christians should value learning, engage public institutions as witnesses to God's Kingdom</li>
+        <li><strong>Work as worship:</strong> All work — paid or unpaid — done generously, ethically, and justly</li>
+        <li><strong>Wise use of media & technology:</strong> Use technology in service to the Kingdom while prioritizing face-to-face relationship; resist isolation through virtual-only living</li>
+        <li><strong>Care for creation:</strong> God's creation is good; avoid lifestyles of pollution and unnecessary consumption</li>
+        <li><strong>Peacemaking:</strong> Be agents of reconciliation in family, church, society, and among nations</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="entertainment alcohol tobacco drugs gambling pornography greed corruption racism secret societies">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">3.2</span>
+      <span class="accordion-title">Things to Lay Aside — Discernment & Avoidance</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">As disciples mature, they increasingly recognize practices that harm spiritual growth. Using Susanna Wesley's standard as a guide: <em>"Whatever weakens your reason, impairs the tenderness of your conscience, obscures your sense of God, or takes off the relish of spiritual things — that thing for you is sin."</em></p>
+      <ul class="leather-list">
+        <li><strong>Harmful entertainment:</strong> Anything promoting violence, sensuality, pornography, profanity, or the occult — in all media forms. Including dancing that breaks down moral inhibitions</li>
+        <li><strong>Addictive behaviors:</strong> Resist all compulsive actions — food, fitness, internet, shopping, legal stimulants, cosmetic surgery — the church community is called to accountability</li>
+        <li><strong>Alcohol abstinence:</strong> Nazarenes choose to abstain from drinking as a witness and out of love for those who suffer from alcohol addiction. Other traditions may differ; Nazarenes abstain to create safe community</li>
+        <li><strong>Tobacco, drugs, stimulants:</strong> Abstain from intoxicants, tobacco, stimulants, depressants, and hallucinogens outside proper medical care — regardless of legality</li>
+        <li><strong>Greed:</strong> Reject lotteries, gambling, pyramid schemes, payday loans, and any economic practice that exploits the vulnerable with false promises</li>
+        <li><strong>Prejudice:</strong> Reject all forms of racism, ethnic preference, tribalism, sexism, religious bigotry, classism, and exclusionary nationalism — every person is made in God's image</li>
+        <li><strong>Competing loyalties:</strong> Refuse to join oath-bound secret societies, political guilds, or any group that would dilute primary commitment to Christ</li>
+        <li><strong>Corruption:</strong> Resist use of power to manipulate, bribery, and all forms of corrupt practice in any context</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="sanctity life abortion embryo euthanasia cloning stem cell genetics dying">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">3.3</span>
+      <span class="accordion-title">Sanctity of Human Life</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="nested-accordion">
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">Abortion</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">The church affirms that human life begins at conception. We oppose induced abortion used for personal convenience or population control. Rare, genuine medical emergencies where life is at risk should involve sound medical and Christian counseling. The church calls for care centers, homes for expectant mothers, and Christian adoption services. Local congregations are communities of forgiveness and healing for all who have experienced abortion.</p>
+          </div>
+        </div>
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">Genetic Engineering</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We support genetic engineering used for gene therapy to prevent or cure disease. We oppose any use that promotes social injustice, disregards human dignity, or attempts to achieve racial or intellectual superiority (eugenics).</p>
+          </div>
+        </div>
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">Embryonic Stem Cell Research</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We strongly encourage stem cell research from adult human tissues, placenta, umbilical cord blood, and non-human embryonic sources. We oppose the use or destruction of human embryos for any research purpose, since the human embryo is a person made in God's image.</p>
+          </div>
+        </div>
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">Euthanasia & Allowing to Die</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">We believe intentionally ending the life of a terminally ill person to end suffering is incompatible with Christian faith (both voluntary and involuntary euthanasia). We oppose all efforts to legalize euthanasia.</p>
+            <p class="plain-p">However, <strong>allowing to die</strong> is different: when death is imminent, it is permissible within Christian faith to withdraw or not initiate artificial life support — especially for those in persistent vegetative states where no reasonable hope for recovery exists. The Christian faith does not require artificially prolonging the dying process.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="sexuality marriage human sex single divorce pornography abuse homosexuality chastity">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">3.4</span>
+      <span class="accordion-title">Human Sexuality & Marriage</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The church views human sexuality as one expression of the holiness and beauty God intended. Our bodies are good — very good — and Christians are called to glorify God in and with their bodies through the sanctifying work of the Holy Spirit.</p>
+      <div class="sub-section">
+        <div class="sub-title">Marriage</div>
+        <p class="plain-p">Marriage is defined as the covenant union of one man and one woman — a public, exclusive, lifelong commitment reflecting God's love. Marital intimacy is intended to reflect the union of Christ and the Church. The church calls for careful premarital counseling and teaching about marriage's sacredness.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Singleness</div>
+        <p class="plain-p">Singleness is valued and honored within the church community. To live single is to engage — as Jesus did — in the intimacy of community, friendship, and faithful witness.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Sexual Conduct — Members of Christ's Body Are Called to Refrain From</div>
+        <ul class="leather-list">
+          <li>Unmarried sexual intercourse and inappropriate sexual bonding in any form</li>
+          <li>Same-sex sexual activity (the church affirms marriage as between one woman and one man; while attraction may have complex origins, grace is sufficient for the call to purity)</li>
+          <li>Extramarital sexual relations (adultery)</li>
+          <li>Divorce — marriage is intended to be lifelong; the church offers counsel and grace to those wounded by divorce</li>
+          <li>Polygamy or polyandry</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Systemic Sexual Evils — The Church Should Resist</div>
+        <ul class="leather-list">
+          <li>Pornography in all forms — it objectifies people and destroys the capacity to love unselfishly</li>
+          <li>Sexual violence in any form: rape, assault, bullying, harassment, trafficking, forced marriage, incest, abuse of minors and vulnerable persons</li>
+        </ul>
+      </div>
+      <div class="callout">Where sin abounds, grace abounds all the more. The church is a welcoming, forgiving, and loving community — hospitality is not an excuse of disobedience, but it is a welcome into the circle of grace.</div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="stewardship tithing money giving offerings fundraising pastor support foundation">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">3.5</span>
+      <span class="accordion-title">Christian Stewardship</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">God owns everything — our lives and possessions are entrusted to us as stewards. We will each be personally accountable to God for how we handled what He gave us.</p>
+      <ul class="leather-list">
+        <li><strong>Tithing:</strong> Give faithfully one-tenth of all income as a minimum financial obligation to the Lord, plus freewill offerings as God has blessed — all through the local church as the "storehouse." The tithe has priority over other giving.</li>
+        <li><strong>Fundraising:</strong> No church should use fundraising methods that detract from the gospel, discriminate against the poor, or sully the church's name</li>
+        <li><strong>Supporting the pastor:</strong> Members commit to supporting the ministry financially, with the pastor's salary paid regularly each week</li>
+        <li><strong>Estate planning:</strong> Every Christian should prepare a will. The Church of the Nazarene Foundation exists to help with planned and deferred giving</li>
+        <li><strong>Shared denominational support:</strong> Each local church contributes to the World Evangelism Fund and district programs as set by the General Assembly</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART IV-A: LOCAL GOVERNMENT -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part4a" class="section-anchor">
+    <span class="part-label">Part IV-A</span>
+    <span class="part-title">Local Church Government</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="organizing local church name incorporation property restriction merger disorganize">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.1</span>
+      <span class="accordion-title">Starting & Organizing a Local Church</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">Local churches may be organized by the district superintendent, general superintendent, or an authorized elder. New congregational works not yet formally organized can register as <strong>church-type missions</strong>.</p>
+      <div class="sub-section">
+        <div class="sub-title">Naming a Church</div>
+        <p class="plain-p">The name is decided by the local church in consultation with the district superintendent, with District Advisory Board approval. The name must include "Church of the Nazarene." Name changes require a two-thirds ballot vote of the congregation plus District Advisory Board approval.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Incorporation</div>
+        <p class="plain-p">Where statutes allow, local churches should incorporate. The Articles of Incorporation must include: the words "Church of the Nazarene" in the corporate name; the Manual as its bylaws; no provisions preventing tax-exempt status; and upon dissolution, assets go to the District Advisory Board.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Church Property</div>
+        <p class="plain-p">Before purchasing, selling, building, or making major renovations, the church must get approval from the district superintendent and District Church Properties Board. No church property may be mortgaged to cover operating expenses. Property proceeds from sales or insurance must be used for real estate, church planting, or reducing debt — not for operating costs without special approval.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="membership join church member transfer inactive removal evangelism committee">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.2</span>
+      <span class="accordion-title">Local Church Membership</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">Full members must declare their experience of salvation, belief in Nazarene doctrines, and willingness to submit to church government. Only full, active members aged 15+ may vote in church meetings or hold office.</p>
+      <div class="sub-section">
+        <div class="sub-title">Membership Categories</div>
+        <ul class="leather-list">
+          <li><strong>Full (Active):</strong> Can vote and hold office</li>
+          <li><strong>Fellowship:</strong> All privileges except voting and office</li>
+          <li><strong>Inactive:</strong> Member absent 6+ months without justifiable reason; declared inactive by church board; cannot vote or hold office. Can be restored after reaffirming vows and renewed attendance</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Leaving or Transferring Membership</div>
+        <ul class="leather-list">
+          <li><strong>Transfer:</strong> Valid for 3 months — membership ends when the receiving church acknowledges it</li>
+          <li><strong>Commendation letter:</strong> To another evangelical church — membership ends immediately</li>
+          <li><strong>Letter of release:</strong> Terminates membership immediately upon request</li>
+          <li><strong>Removal of inactive member:</strong> After at least 1 year of inactive status, church board may remove by vote</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="church meeting annual special meeting voting quorum business elections delegates">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.3</span>
+      <span class="accordion-title">Church Meetings & Elections</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">All church meetings follow Robert's Rules of Order (latest edition). Meetings can be conducted in person, by phone conference, or through electronic media.</p>
+      <div class="sub-section">
+        <div class="sub-title">Annual Meeting</div>
+        <p class="plain-p">Must be held within 90 days before the district assembly. Public notice must go out at least 2 weeks in advance. At the annual meeting, the church elects: stewards, trustees, NDI president and board members, and delegates to the district assembly.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Church Officers Must:</div>
+        <ul class="leather-list">
+          <li>Be active members of that local church</li>
+          <li>Profess the experience of entire sanctification</li>
+          <li>Be in harmony with Nazarene doctrine, polity, and practice</li>
+          <li>Support the church faithfully in attendance, service, tithes, and offerings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="calling pastor elder licensed minister call vote church pastoral relationship review renew">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.4</span>
+      <span class="accordion-title">Calling & Reviewing the Pastor</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">A pastor (ordained elder or licensed minister on elder track) is called by a <strong>two-thirds vote</strong> of the congregation at a properly called meeting — provided the nomination has prior district superintendent approval and was nominated by the church board by two-thirds vote. The minister has 15 days to accept.</p>
+      <div class="sub-section">
+        <div class="sub-title">Pastoral Support</div>
+        <ul class="leather-list">
+          <li>Compensation is set by the church board; once agreed, paying it is a moral obligation</li>
+          <li>Pastor's salary begins the Monday before their first official Sunday</li>
+          <li>Churches should consider maternity/paternity leave policies for pastors</li>
+          <li>A sabbatical (minimum 4 weeks) is encouraged every 5 consecutive years at one congregation</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Regular Pastoral Review (Every 4 Years)</div>
+        <p class="plain-p">The church board meets with the district superintendent within 60 days of the pastor's 2nd anniversary, then every 4 years. The goal is consensus. If the board votes (by two-thirds) to present the question to the congregation, a church vote is held within 30 days. A two-thirds vote of the congregation is needed to continue the relationship — otherwise the pastor's service ends within 30–180 days as set by the district superintendent.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="pastor duties pray preach sacraments visitation administration finances">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.5</span>
+      <span class="accordion-title">The Pastor's Duties</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="sub-section">
+        <div class="sub-title">Core Ministry Duties</div>
+        <ul class="leather-list">
+          <li>Pray</li>
+          <li>Preach the Word</li>
+          <li>Equip the saints for ministry</li>
+          <li>Administer the Lord's Supper (at least quarterly) and Baptism</li>
+          <li>Pastoral visitation — especially the sick and needy</li>
+          <li>Comfort those who mourn</li>
+          <li>Correct, rebuke, and encourage with patience and careful instruction</li>
+          <li>Seek conversions, entire sanctification, and growth in holiness</li>
+          <li>Give careful attention to marriage — including premarital counseling</li>
+          <li>Mentor those called to ministry</li>
+          <li>Commit to lifelong learning and personal spiritual growth</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Administrative Duties</div>
+        <ul class="leather-list">
+          <li>Receive new members; oversee all church departments</li>
+          <li>Appoint Sunday school/small group teachers</li>
+          <li>Read or distribute the Covenant section of the Manual annually</li>
+          <li>Supervise all statistical reports; lead evangelism and church expansion</li>
+          <li>Nominate all paid staff; sign legal documents with the church secretary</li>
+          <li>Raise World Evangelism Fund and district apportionment moneys</li>
+          <li>Serve as ex-officio president of the local church and chairperson of the church board</li>
+        </ul>
+      </div>
+      <p class="plain-p">The pastor and immediate family members cannot spend church funds, count money, or have unrestricted access to church financial accounts — without special approval from the district superintendent and District Advisory Board.</p>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="church board stewards trustees secretary treasurer NDI NYI NMI members duties">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.6</span>
+      <span class="accordion-title">Church Board, Stewards & Trustees</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="sub-section">
+        <div class="sub-title">Church Board Composition</div>
+        <p class="plain-p">The church board includes: the pastor, NDI president, NYI president, NMI president, stewards, and trustees. Maximum 25 regular members. Ordained/district licensed ministers and paid employees generally cannot serve on the board. The board meets at least bimonthly. A board member with a personal financial interest in any matter must disclose it and abstain from voting.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Key Board Responsibilities</div>
+        <ul class="leather-list">
+          <li>Nominate and call a pastor; set pastoral compensation and benefits</li>
+          <li>Develop an annual budget; monitor finances; ensure annual financial audit</li>
+          <li>Adopt a plan to reduce risk of misconduct by those in authority</li>
+          <li>Elect a church secretary and treasurer at its first meeting each year</li>
+          <li>Ensure the pastor has no unrestricted access to finances</li>
+          <li>Have at least two people count all money received</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Stewards (2–13 elected annually)</div>
+        <ul class="leather-list">
+          <li>Serve as church growth committee — outreach and new church planting</li>
+          <li>Assist the needy and distressed</li>
+          <li>Prepare the Lord's Supper and assist in distribution</li>
+          <li>Promote Christian stewardship; serve as liaisons to community organizations</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Trustees (3–9 elected annually)</div>
+        <ul class="leather-list">
+          <li>Hold title to and manage church property</li>
+          <li>Guide development of physical facilities and financial planning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART IV-B: DISTRICT GOVERNMENT -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part4b" class="section-anchor">
+    <span class="part-label">Part IV-B</span>
+    <span class="part-title">District Government</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="district assembly superintendent advisory board ministerial credentials evangelism properties">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.7</span>
+      <span class="accordion-title">District Assembly & Leadership Structure</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The district assembly meets annually and includes all assigned ordained ministers on the district and lay delegates from each local church. It elects the district superintendent, conducts ministerial credentials reviews, and oversees district ministry.</p>
+      <div class="sub-section">
+        <div class="sub-title">Key District Leaders</div>
+        <ul class="leather-list">
+          <li><strong>District Superintendent:</strong> Oversees all local churches on the district; fosters pastors and churches; approves pastoral calls and nominations; presides at district assembly</li>
+          <li><strong>District Advisory Board:</strong> Provides guidance between assemblies; approves major decisions; fills vacancies</li>
+          <li><strong>District Ministerial Credentials Board:</strong> Reviews and acts on all ministerial credentials (licenses, ordinations, discipline)</li>
+          <li><strong>District Ministerial Studies Board:</strong> Oversees education requirements for ministers in training</li>
+          <li><strong>District Church Properties Board:</strong> Reviews and approves all local church real estate transactions</li>
+          <li><strong>District Evangelism Board:</strong> Promotes evangelism across the district</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART IV-C: GENERAL GOVERNMENT -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part4c" class="section-anchor">
+    <span class="part-label">Part IV-C</span>
+    <span class="part-title">General Government</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="general assembly superintendent board general secretary treasurer general board legislation">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">4.8</span>
+      <span class="accordion-title">General Assembly & General Officers</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The General Assembly is the supreme doctrine-making and law-making authority of the Church of the Nazarene. It meets every four years (quadrennially). It is composed of equal numbers of ministerial and lay delegates elected by district assemblies.</p>
+      <div class="sub-section">
+        <div class="sub-title">Quorum & Voting</div>
+        <p class="plain-p">A quorum is a majority of registered delegates. A general superintendent (appointed by the Board of General Superintendents) presides at daily sessions.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Board of General Superintendents (6 members)</div>
+        <p class="plain-p">Elected by ballot from among the church's elders. They oversee the whole denomination, interpret the Manual, approve cultural adaptations, ordain ministers, and fill General Board vacancies. Any vacancy between General Assemblies is filled by a two-thirds vote of the General Board.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Other General Officers</div>
+        <ul class="leather-list">
+          <li><strong>General Secretary:</strong> Manages all official records, reports, and correspondence of the denomination</li>
+          <li><strong>General Treasurer:</strong> Receives and disburses all general church funds; reports annually</li>
+          <li><strong>General Board:</strong> Oversees general church operations between General Assemblies — includes ministry departments, pension plans, publishing, and more</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART V: HIGHER EDUCATION -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part5" class="section-anchor">
+    <span class="part-label">Part V</span>
+    <span class="part-title">Higher Education</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="colleges universities education international board nazarene seminary institutions">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">5.1</span>
+      <span class="accordion-title">Church & Higher Education</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The Church of the Nazarene has a strong commitment to higher education as essential for training pastors, Christian workers, and shaping the laity. The International Board of Education lists 50 Nazarene institutions across 6 global regions:</p>
+      <ul class="leather-list">
+        <li>14 liberal arts institutions</li>
+        <li>7 graduate seminaries and theological colleges</li>
+        <li>18 undergraduate seminaries and theological colleges</li>
+        <li>8 certificate and Bible colleges</li>
+        <li>3 specialized training schools (teaching and nursing)</li>
+      </ul>
+      <p class="plain-p">The Global Nazarene Education Consortium coordinates educational efforts globally. The International Board of Education, elected by the General Assembly, oversees all Nazarene institutions.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART VI: MINISTRY & CHRISTIAN SERVICE -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part6" class="section-anchor">
+    <span class="part-label">Part VI</span>
+    <span class="part-title">Ministry & Christian Service</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="call minister qualifications layperson local licensed elder deacon ordained credentials">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">6.1</span>
+      <span class="accordion-title">The Call & Categories of Ministry</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">Ministry begins with God's call. All Christians are called to ministry; ordained clergy are set apart for specific leadership roles.</p>
+      <div class="sub-section">
+        <div class="sub-title">Ministry of Laypersons</div>
+        <ul class="leather-list">
+          <li><strong>Lay Minister:</strong> Licensed by the local church board for ministry within the congregation</li>
+          <li><strong>Local Minister:</strong> Licensed by the church board for ministry in a specific local church context; cannot administer sacraments</li>
+          <li><strong>Deaconess:</strong> Recognized for ministry of service, compassion, and pastoral care</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Clergy Credentials</div>
+        <ul class="leather-list">
+          <li><strong>Licensed Minister (District):</strong> A step toward ordination — must meet educational and ministry requirements; license renewed annually by the district assembly</li>
+          <li><strong>Deacon:</strong> Ordained to a ministry focused on service, compassion, and assisting the pastor; does not lead a congregation</li>
+          <li><strong>Elder:</strong> Fully ordained to preach, teach, administer the sacraments, and lead a congregation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="education clergy ordination course of study seminary training requirements">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">6.2</span>
+      <span class="accordion-title">Education Requirements for Ordained Ministry</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The standard educational path for ordination as an elder includes a bachelor's degree followed by a seminary degree (M.Div. or equivalent). The denomination also provides a <em>Course of Study</em> — a structured educational track for those who cannot complete traditional seminary training, particularly for global and cross-cultural contexts.</p>
+      <p class="plain-p">Cultural adaptations of educational requirements may be approved by the Board of General Superintendents for regions where normal educational systems differ significantly.</p>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="minister discipline revoke suspend credential restoration filing resignation">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">6.3</span>
+      <span class="accordion-title">Ministerial Discipline & Restoration</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">Ministerial credentials may be voluntarily filed (placed on inactive status), suspended, or revoked by the District Ministerial Credentials Board, depending on the nature of the concern.</p>
+      <ul class="leather-list">
+        <li><strong>Filing:</strong> Minister voluntarily places credential on inactive status — can no longer function as a licensed/ordained minister</li>
+        <li><strong>Suspension:</strong> Credential temporarily inactive pending investigation</li>
+        <li><strong>Revocation:</strong> Permanent removal of credentials</li>
+        <li><strong>Resignation:</strong> Minister voluntarily surrenders credential</li>
+      </ul>
+      <p class="plain-p">Restoration is possible — a minister whose credential was revoked or surrendered may apply for restoration through the District Ministerial Credentials Board, following a defined process that includes genuine repentance, accountability, and demonstrated growth.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART VII: JUDICIAL ADMINISTRATION -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part7" class="section-anchor">
+    <span class="part-label">Part VII</span>
+    <span class="part-title">Judicial Administration</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="discipline misconduct investigation layperson clergy wrongdoing charges trial appeal rights">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">7.1</span>
+      <span class="accordion-title">Church Discipline & Misconduct Process</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The church's judicial system exists to protect people from harm, uphold the integrity of the church, and provide pathways for accountability and — where possible — restoration. <strong>Every person has the right to a fair, orderly process and the right to appeal.</strong></p>
+      <div class="sub-section">
+        <div class="sub-title">For Misconduct by Any Member</div>
+        <ol style="list-style:decimal; padding-left:20px; color:rgba(244,233,216,0.85); font-family:'Crimson Pro',serif; font-size:16px; line-height:1.7;">
+          <li style="margin-bottom:6px;">Informal steps first — follow Matthew 18 (personal conversation, then small group, then broader involvement)</li>
+          <li style="margin-bottom:6px;">If unresolved, signed charges may be filed with the pastor</li>
+          <li style="margin-bottom:6px;">The pastor appoints a 3-member investigating committee</li>
+          <li style="margin-bottom:6px;">If charges are sustained, a 5-member Local Board of Discipline is elected by the church board</li>
+          <li style="margin-bottom:6px;">The Board of Discipline conducts a hearing with proper due process</li>
+        </ol>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">For Misconduct by a Person in a Position of Trust or Authority</div>
+        <p class="plain-p">More serious and immediate response — the church is obligated to act quickly. If a pastor or church officer is involved, the district superintendent must be involved from the start.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Appeals Structure</div>
+        <ul class="leather-list">
+          <li>Local decisions can be appealed to the <strong>District Court of Appeals</strong></li>
+          <li>District decisions can be appealed to the <strong>Regional Court of Appeals</strong></li>
+          <li>Regional decisions can be appealed to the <strong>General Court of Appeals</strong> (elected by the General Assembly)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PART VIII: SACRAMENTS & RITUALS -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part8" class="section-anchor">
+    <span class="part-label">Part VIII</span>
+    <span class="part-title">Sacraments & Rituals</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="lords supper communion baptism sacrament mode frequency infant believer">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">8.1</span>
+      <span class="accordion-title">The Sacraments</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="nested-accordion">
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">The Lord's Supper (Communion)</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Communion is administered by the pastor (must be ordained, or a district licensed minister who has met education requirements). It should be celebrated at least once per quarter; pastors are encouraged to move toward more frequent observance. The homebound can receive Communion under the pastor's supervision. Stewards prepare the elements and may help distribute.</p>
+            <p class="plain-p">All who have faith in Christ and love for fellow believers are invited. It should be received in reverent appreciation of Christ's sacrifice.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">Baptism of Believers</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Baptism is administered to those who confess faith in Jesus Christ. Mode (sprinkling, pouring, or immersion) is the candidate's choice. The church affirms that all three modes are valid expressions of the same sacrament. Baptism signifies acceptance of Christ's atonement and incorporation into the Body of Christ — it is a public declaration of faith and commitment.</p>
+          </div>
+        </div>
+
+        <div class="nested-item">
+          <div class="nested-header" onclick="toggleNested(this)">
+            <span class="nested-title">Baptism / Dedication of Infants & Young Children</span>
+            <span class="nested-arrow">▼</span>
+          </div>
+          <div class="nested-body">
+            <p class="plain-p">Parents or guardians may request baptism for infants or young children who are morally innocent. When this happens, the church commits to Christian training of the child. Alternatively, families may choose Dedication — a service where parents dedicate themselves to raising the child in faith and the congregation commits to supporting them, without sacramental baptism.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="ritual membership reception matrimony marriage funeral installation dedication organization">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">8.2</span>
+      <span class="accordion-title">Church Rituals</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The church provides approved rituals for significant moments in the life of the congregation. These are more than ceremonies — they are acts of worship that mark God's movement in the community:</p>
+      <ul class="leather-list">
+        <li><strong>Dedication of Infants or Young Children:</strong> Parents commit to raising their child in faith; the congregation pledges support</li>
+        <li><strong>Reception of Church Members:</strong> New members publicly declare their faith and commitment; received by the pastor in a public service</li>
+        <li><strong>Matrimony:</strong> The marriage ceremony — the pastor officiates, proclaiming the sacredness of Christian marriage</li>
+        <li><strong>Funeral Service:</strong> A service of Christian hope and comfort, proclaiming the resurrection of Christ</li>
+        <li><strong>Installation of Officers:</strong> Formal service for setting apart those elected to church leadership</li>
+        <li><strong>Organization of a Local Church:</strong> Formal service for constituting a new local church</li>
+        <li><strong>Church Dedications:</strong> Service of worship for dedicating a new or renovated church building to God's service</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- APPENDIX / ADDITIONAL INFO -->
+  <!-- ============================================================ -->
+  <div class="part-header" id="part9" class="section-anchor">
+    <span class="part-label">Additional</span>
+    <span class="part-title">Youth, Missions, Discipleship Organizations</span>
+    <div class="part-rule"></div>
+  </div>
+
+  <div class="accordion-item" data-keywords="NYI nazarene youth international NMI missions NDI discipleship children organizations charter">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">9.1</span>
+      <span class="accordion-title">Church Ministry Organizations</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="sub-section">
+        <div class="sub-title">Nazarene Youth International (NYI)</div>
+        <p class="plain-p">The church's youth ministry organization — exists at local, district, and global levels. The local NYI is led by an elected president (approved by the church board). NYI provides programming, discipleship, and mission opportunities for youth, and operates according to the NYI Charter as approved by the General Assembly.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Nazarene Missions International (NMI)</div>
+        <p class="plain-p">Originally the Women's Missionary Society (founded 1915), NMI raises funds and promotes mission education in local congregations worldwide. Led by an elected president at local, district, and global levels. NMI operates according to its Constitution as approved by the General Assembly.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Nazarene Discipleship International (NDI)</div>
+        <p class="plain-p">Responsible for the Christian education ministry of the local church — Sunday school, small groups, children's ministry, adult ministries, and more. Each local church has an NDI Board (or Education Committee as part of the church board). Operates according to its Bylaws as approved by the General Assembly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="moral social issues current positions environment poverty war racism economic human trafficking">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">9.2</span>
+      <span class="accordion-title">Appendix: Current Moral & Social Issues</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <p class="plain-p">The General Assembly has adopted positions on a range of contemporary moral and social questions. These are found in the Appendix (Series 900) and address issues beyond those covered in the Covenant of Christian Conduct. They reflect the church's pastoral and prophetic engagement with the world. Key areas include:</p>
+      <ul class="leather-list">
+        <li>Racism and ethnic reconciliation — active opposition and advocacy for justice</li>
+        <li>Care for creation — environmental stewardship as a spiritual responsibility</li>
+        <li>Poverty and economic justice — special concern for the poor and oppressed</li>
+        <li>Human trafficking — opposition and compassionate response to victims</li>
+        <li>Capital punishment — the church calls for careful, prayerful engagement with this complex issue</li>
+        <li>War and peacemaking — Christians called to be agents of reconciliation; conscientious objection is honored</li>
+        <li>Religious liberty — support for freedom of conscience for all people</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion-item" data-keywords="core values mission statement characteristics worship theology evangelism discipleship compassion leadership">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span class="accordion-num">9.3</span>
+      <span class="accordion-title">Mission, Core Values & Seven Characteristics</span>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="callout">"To make Christlike disciples in the nations."</div>
+      <div class="sub-section">
+        <div class="sub-title">Core Values — We Are:</div>
+        <div class="tag-row">
+          <span class="tag">Christian</span>
+          <span class="tag">Holiness</span>
+          <span class="tag">Missional</span>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Seven Characteristics of the Church of the Nazarene</div>
+        <div class="tag-row">
+          <span class="tag">Meaningful Worship</span>
+          <span class="tag">Theological Coherence</span>
+          <span class="tag">Passionate Evangelism</span>
+          <span class="tag">Intentional Discipleship</span>
+          <span class="tag">Church Development</span>
+          <span class="tag">Transformational Leadership</span>
+          <span class="tag">Purposeful Compassion</span>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">Critical Objectives of the Church</div>
+        <ul class="leather-list">
+          <li>Holy Christian fellowship</li>
+          <li>Conversion of sinners</li>
+          <li>Entire sanctification of believers</li>
+          <li>Building up believers in holiness</li>
+          <li>The simplicity and spiritual power of the primitive New Testament Church</li>
+          <li>Preaching the gospel to every creature</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="book-footer">
+    <p>Church of the Nazarene — 2023 Manual</p>
+    <p>30th General Assembly · June 11–15, 2023</p>
+    <p style="margin-top:8px; font-size:11px; opacity:0.4;">Plain-English reference — not a legal substitute for the full Manual</p>
+  </div>
+
+</div><!-- end .content -->
+
+<script>
+  // Build stitching dots
+  function buildStitching() {
+    ['stitchL','stitchR'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      for (let i = 0; i < 40; i++) {
+        const d = document.createElement('div');
+        d.className = 'stitch-dot';
+        el.appendChild(d);
+      }
+    });
+  }
+  buildStitching();
+
+  // Accordion toggle (main)
+  function toggleAccordion(header) {
+    const item = header.closest('.accordion-item');
+    const wasOpen = item.classList.contains('open');
+    // Close all siblings
+    const siblings = item.parentElement.querySelectorAll('.accordion-item');
+    siblings.forEach(s => s.classList.remove('open'));
+    // Open this one if it was closed
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Nested accordion toggle
+  function toggleNested(header) {
+    const item = header.closest('.nested-item');
+    const wasOpen = item.classList.contains('open');
+    const siblings = item.parentElement.querySelectorAll('.nested-item');
+    siblings.forEach(s => s.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Scroll to section
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Search functionality
+  const searchBox = document.getElementById('searchBox');
+  searchBox.addEventListener('input', function() {
+    const query = this.value.trim().toLowerCase();
+    const items = document.querySelectorAll('.accordion-item');
+
+    if (!query) {
+      items.forEach(item => item.classList.remove('search-hidden'));
+      return;
+    }
+
+    items.forEach(item => {
+      const title = item.querySelector('.accordion-title').textContent.toLowerCase();
+      const body = item.querySelector('.accordion-body').textContent.toLowerCase();
+      const keywords = (item.dataset.keywords || '').toLowerCase();
+      const match = title.includes(query) || body.includes(query) || keywords.includes(query);
+      if (match) {
+        item.classList.remove('search-hidden');
+        item.classList.add('open');
+      } else {
+        item.classList.add('search-hidden');
+        item.classList.remove('open');
+      }
+    });
+  });
+
+  // Open first item of each section on load for discoverability
+  // (actually leave closed for clean look)
+</script>
 </body>
 </html>
